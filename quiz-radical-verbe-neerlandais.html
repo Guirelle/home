@@ -72,7 +72,7 @@
 <canvas id="fx"></canvas>
 <main>
   <p style="margin:0 0 6px"><a href="neerlandais.html" style="text-decoration:none;font-size:22px" aria-label="Retour">🏠 ←</a></p>
-  <h1>Het werkwoord : le radical (stam) — 15 questions</h1>
+  <h1>Het werkwoord : le radical (stam) — 45 questions</h1>
   <p class="sub">Les 4 règles du radical et leurs pièges. Clique sur une réponse : la correction s'affiche tout de suite, avec la règle.</p>
 
   <div class="settings">
@@ -105,7 +105,7 @@
   </div>
 
   <details id="corr">
-    <summary>📋 Corrigé complet des 15 questions</summary>
+    <summary>📋 Corrigé complet des 45 questions</summary>
     <div class="rule" style="margin:8px 0 4px"><b>Rappel des règles</b> (on enlève toujours <b>-en</b> d'abord) :<ul><li><b>Règle 1</b> : une voyelle seule + une seule consonne → on double la voyelle (wonen → woon).</li><li><b>Règle 2</b> : deux consonnes identiques → on en supprime une (vertellen → vertel).</li><li><b>Règle 3</b> : v → f et z → s (geven → geef, reizen → reis).</li><li><b>Règle 4</b> :&nbsp;‑elen,&nbsp;‑eren,&nbsp;‑enen où le e s'entend à peine → on ne double pas le e (wandelen → wandel). Mais spelen → speel !</li></ul></div>
     <div id="corrlist"></div>
   </details>
@@ -202,7 +202,131 @@ const Q = [
   c:[W('vertell'),W('woon'),W('reis'),W('geef')], ok:0,
   r:`${ST('vertellen','vertell'+CUT,'vertel')}
      Avec deux consonnes identiques (ll), on en supprime une (règle 2) : le radical est <b>vertel</b>.<br>
-     Les trois autres sont justes : woon (règle 1), reis (règle 3), geef (règles 1 et 3).`}
+     Les trois autres sont justes : woon (règle 1), reis (règle 3), geef (règles 1 et 3).`},
+ {t:'rad', q:`Quel est le radical de ${W('slapen')} ?`,
+  c:[W('slaap'),W('slap'),W('slaapt'),W('slapp')], ok:0,
+  r:`${ST('slapen','slap'+CUT,'slaap')}
+     Avant&nbsp;‑en : une voyelle seule (a) et une seule consonne (p). On double la voyelle : <b>slaap</b> (règle 1).`},
+ {t:'rad', q:`Quel est le radical de ${W('stoppen')} ?`,
+  c:[W('stop'),W('stopp'),W('stoop'),W('stopt')], ok:0,
+  r:`${ST('stoppen','stopp'+CUT,'stop')}
+     Deux consonnes identiques (pp) : on en supprime une → <b>stop</b> (règle 2). Le o est court, on ne le double pas.`},
+ {t:'rad', q:`Quel est le radical de ${W('lezen')} ?`,
+  c:[W('lees'),W('leez'),W('lez'),W('les')], ok:0,
+  r:`${ST('lezen','lez'+CUT,'leez','lees')}
+     Deux règles : une voyelle seule + une consonne → on double le e (règle 1) ; un radical ne finit jamais par z → <b>s</b> (règle 3). Résultat : <b>lees</b>.`},
+ {t:'rad', q:`Quel est le radical de ${W('blijven')} ?`,
+  c:[W('blijf'),W('blijv'),W('bliijf'),W('blijff')], ok:0,
+  r:`${ST('blijven','blijv'+CUT,'blijf')}
+     v devient <b>f</b> (règle 3). <b>ij</b> s'écrit déjà avec deux lettres : on ne le double pas.`},
+ {t:'rad', q:`Quel est le radical de ${W('tekenen')} (dessiner) ?`,
+  c:[W('teken'),W('tekeen'),W('tekn'),W('tekenn')], ok:0,
+  r:`${ST('tekenen','teken'+CUT,'teken')}
+     Règle 4 : verbe en <b>-enen</b> où le e avant n s'entend à peine. On enlève&nbsp;‑en, et c'est tout : <b>teken</b>.`},
+ {t:'rad', q:`Attention, piège ! Quel est le radical de ${W('leren')} ?`,
+  c:[W('leer'),W('ler'),W('lerr'),W('leert')], ok:0,
+  r:`${ST('leren','ler'+CUT,'leer')}
+     ${W('leren')} finit par&nbsp;‑eren, mais son e se prononce <b>long</b> (ik <b>leer</b>) : ce n'est pas un verbe de la règle 4. On applique la règle 1 : <b>leer</b>.`},
+ {t:'rad', q:`Quel est le radical de ${W('kennen')} ?`,
+  c:[W('ken'),W('kenn'),W('keen'),W('kent')], ok:0,
+  r:`${ST('kennen','kenn'+CUT,'ken')}
+     Deux consonnes identiques (nn) : on en supprime une → <b>ken</b> (règle 2).`},
+ {t:'rad', q:`Quel est le radical de ${W('verhuizen')} (déménager) ?`,
+  c:[W('verhuis'),W('verhuiz'),W('verhuiis'),W('verhuist')], ok:0,
+  r:`${ST('verhuizen','verhuiz'+CUT,'verhuis')}
+     z devient <b>s</b> (règle 3). <b>ui</b> s'écrit déjà avec deux lettres : on ne le double pas.`},
+ {t:'rad', q:`Quel est le radical de ${W('vragen')} ?`,
+  c:[W('vraag'),W('vrag'),W('vragg'),W('vraagt')], ok:0,
+  r:`${ST('vragen','vrag'+CUT,'vraag')}
+     Une voyelle seule (a) + une seule consonne (g) : on double la voyelle → <b>vraag</b> (règle 1).<br>
+     ⚠ ${W('vraagt')} est la forme de <i>hij / zij</i>, pas le radical.`},
+ {t:'rad', q:`Quel est le radical de ${W('fietsen')} ?`,
+  c:[W('fiets'),W('fiet'),W('fietss'),W('fieets')], ok:0,
+  r:`${ST('fietsen','fiets'+CUT,'fiets')}
+     Aucune règle ne s'applique : <b>ie</b> s'écrit déjà avec deux lettres, et ts sont deux consonnes différentes. On enlève seulement&nbsp;‑en : <b>fiets</b>.`},
+ {t:'rad', q:`Quel est le radical de ${W('durven')} (oser) ?`,
+  c:[W('durf'),W('duurf'),W('durv'),W('durff')], ok:0,
+  r:`${ST('durven','durv'+CUT,'durf')}
+     v devient <b>f</b> (règle 3). On ne double pas le u : avant&nbsp;‑en, il y a deux consonnes différentes (r et v).`},
+ {t:'rad', q:`Quel est le radical de ${W('veranderen')} (changer) ?`,
+  c:[W('verander'),W('verandeer'),W('veranderr'),W('veranderen')], ok:0,
+  r:`${ST('veranderen','verander'+CUT,'verander')}
+     Règle 4 : verbe en <b>-eren</b> où le e avant r s'entend à peine → on ne le double pas : <b>verander</b>.`},
+ {t:'rad', q:`Attention, piège ! Quel est le radical de ${W('delen')} (partager) ?`,
+  c:[W('deel'),W('del'),W('dell'),W('deelt')], ok:0,
+  r:`${ST('delen','del'+CUT,'deel')}
+     Le e de <i>de-</i> se prononce long (ik <b>deel</b>) : ce n'est pas un verbe comme ${W('wandelen')}. Règle 1 : <b>deel</b>.`},
+ {t:'rad', q:`Quel est le radical de ${W('liggen')} ?`,
+  c:[W('lig'),W('ligg'),W('liig'),W('ligt')], ok:0,
+  r:`${ST('liggen','ligg'+CUT,'lig')}
+     Deux consonnes identiques (gg) : on en supprime une → <b>lig</b> (règle 2).`},
+ {t:'rad', q:`Quel est le radical de ${W('beloven')} (promettre) ?`,
+  c:[W('beloof'),W('belov'),W('beloov'),W('belof')], ok:0,
+  r:`${ST('beloven','belov'+CUT,'beloov','beloof')}
+     Une voyelle seule (o) + une seule consonne → on double le o (règle 1) ; puis v devient <b>f</b> (règle 3) : <b>beloof</b>.<br>
+     ${W('belof')} oublie la règle 1, ${W('beloov')} oublie la règle 3.`},
+ {t:'rad', q:`Quel est le radical de ${W('drinken')} ?`,
+  c:[W('drink'),W('drinkk'),W('driink'),W('drinkt')], ok:0,
+  r:`${ST('drinken','drink'+CUT,'drink')}
+     Deux consonnes différentes (n, k) : aucune règle. On enlève seulement&nbsp;‑en : <b>drink</b>.`},
+ {t:'rad', q:`Attention, piège ! Quel est le radical de ${W('smeren')} (tartiner) ?`,
+  c:[W('smeer'),W('smer'),W('smerr'),W('smeert')], ok:0,
+  r:`${ST('smeren','smer'+CUT,'smeer')}
+     Comme ${W('leren')} : le e se prononce long, ce n'est pas la règle 4. Règle 1 : <b>smeer</b>.`},
+ {t:'rad', q:`Quel est le radical de ${W('twijfelen')} (hésiter) ?`,
+  c:[W('twijfel'),W('twijfeel'),W('twijfl'),W('twiijfel')], ok:0,
+  r:`${ST('twijfelen','twijfel'+CUT,'twijfel')}
+     Règle 4 : verbe en <b>-elen</b> où le e avant l s'entend à peine → on ne le double pas : <b>twijfel</b>. Et <b>ij</b> ne se double jamais.`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('kiezen')} → ${W('kies')} ?`,
+  c:[R3,R1,R2,R4], ok:0,
+  r:`${ST('kiezen','kiez'+CUT,'kies')}
+     z devient <b>s</b> (règle 3). <b>ie</b> s'écrit déjà avec deux lettres : pas de règle 1.`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('bellen')} → ${W('bel')} ?`,
+  c:[R2,R1,R3,R4], ok:0,
+  r:`${ST('bellen','bell'+CUT,'bel')}
+     Deux consonnes identiques (ll) : on en supprime une (règle 2).`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('rekenen')} → ${W('reken')} ?`,
+  c:[R4,R1,R2,R3], ok:0,
+  r:`${ST('rekenen','reken'+CUT,'reken')}
+     Verbe en <b>-enen</b> où le e avant n s'entend à peine : on ne double pas ce e (règle 4).`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('horen')} → ${W('hoor')} ?`,
+  c:[R1,R2,R3,R4], ok:0,
+  r:`${ST('horen','hor'+CUT,'hoor')}
+     Une voyelle seule (o) + une seule consonne (r) : on double la voyelle (règle 1).`},
+ {t:'reg', q:`Quelles règles utilise-t-on pour ${W('geloven')} → ${W('geloof')} ?`,
+  c:['Les règles 1 et 3',R1+' (seulement)',R3+' (seulement)','Les règles 2 et 3'], ok:0,
+  r:`${ST('geloven','gelov'+CUT,'geloov','geloof')}
+     On double le o (règle 1), <b>et</b> v devient f (règle 3). Il faut les deux.`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('werken')} → ${W('werk')} ?`,
+  c:['Aucune : on enlève seulement -en',R1,R2,R3], ok:0,
+  r:`${ST('werken','werk'+CUT,'werk')}
+     Deux consonnes différentes (r, k), pas de v ni de z, pas de&nbsp;‑elen /&nbsp;‑eren /&nbsp;‑enen : aucune règle. Le radical, c'est le verbe sans&nbsp;‑en.`},
+ {t:'reg', q:`Dans lequel de ces verbes faut-il changer <b>z en s</b> pour obtenir le radical ?`,
+  c:[W('verliezen'),W('zeggen'),W('zitten'),W('zoeken')], ok:0,
+  r:`La règle 3 regarde la <b>fin</b> du radical, pas le début :
+     <ul><li>${W('verliezen')} → verliez → <b>verlies</b> ✓ ;</li>
+     <li>${W('zeggen')} → ${W('zeg')}, ${W('zitten')} → ${W('zit')}, ${W('zoeken')} → ${W('zoek')} : le z du début ne change pas.</li></ul>`},
+ {t:'reg', q:`Dans lequel de ces verbes faut-il <b>supprimer une consonne</b> pour obtenir le radical ?`,
+  c:[W('rennen'),W('werken'),W('wonen'),W('wandelen')], ok:0,
+  r:`On supprime une consonne seulement s'il y en a <b>deux identiques</b> avant&nbsp;‑en :
+     <ul><li>${W('rennen')} : nn → <b>ren</b> ✓ ;</li>
+     <li>${W('werken')} → ${W('werk')} (deux consonnes différentes) ;</li>
+     <li>${W('wonen')} → ${W('woon')} (règle 1) ;</li>
+     <li>${W('wandelen')} → ${W('wandel')} (règle 4).</li></ul>`},
+ {t:'zin', q:`Complète : Ik ___ elke dag een boek. (${W('lezen')})`,
+  c:[W('lees'),W('leest'),W('lez'),W('leez')], ok:0,
+  r:`Avec <b>ik</b>, on écrit le radical seul : ik <b>lees</b> (règles 1 et 3).<br>
+     Avec <i>hij / zij</i> : hij <b>leest</b>.`},
+ {t:'zin', q:`Complète : Ik ___ naar school. (${W('fietsen')})`,
+  c:[W('fiets'),W('fietst'),W('fiet'),W('fietsen')], ok:0,
+  r:`Avec <b>ik</b> : le radical seul, <b>fiets</b>. Le t s'ajoute avec <i>hij / zij</i> : hij <b>fietst</b>.`},
+ {t:'zin', q:`Complète : Hij ___ graag. (${W('zwemmen')})`,
+  c:[W('zwemt'),W('zwem'),W('zwemmt'),W('zweemt')], ok:0,
+  r:`Avec <b>hij</b>, on écrit le radical <b>+ t</b>. Le radical est <b>zwem</b> (règle 2), donc hij <b>zwemt</b>.<br>
+     ${W('zwemmt')} est faux : on part du radical, pas du verbe.`},
+ {t:'zin', q:`Complète : Ik ___ naar muziek. (${W('luisteren')})`,
+  c:[W('luister'),W('luisteer'),W('luistert'),W('luisteren')], ok:0,
+  r:`Avec <b>ik</b> : le radical seul. Règle 4 : on ne double pas le e → ik <b>luister</b>.`}
 ];
 const THEMES = {rad:['Trouve le radical','b-ope'], reg:['Quelle règle ?','b-ang'], zin:['Dans une phrase','b-tri']};
 
@@ -263,7 +387,7 @@ function finish() {
   $('quiz').hidden = true; $('end').hidden = false;
   $('final').textContent = score + ' / ' + order.length;
   const r = score / order.length;
-  $('msg').textContent = r === 1 ? 'Parfait ! Tu maîtrises le vocabulaire. 🎉'
+  $('msg').textContent = r === 1 ? 'Parfait ! Tu maîtrises le radical du verbe. 🎉'
     : r >= .7 ? 'Très bien ! Refais tes erreurs pour viser le sans-faute.'
     : 'Relis les règles dans le corrigé, puis refais tes erreurs.';
   $('redo').style.display = missed.length ? 'inline-block' : 'none';
