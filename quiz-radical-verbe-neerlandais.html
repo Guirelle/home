@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le radical du verbe en néerlandais</title>
+<style>
+  :root{--ink:#1f2430;--muted:#5b6475;--bg:#f6f4ef;--card:#fff;--line:#e2ddd2;
+        --ok:#2f8f55;--okbg:#e6f4ea;--ko:#c63d3d;--kobg:#fbe9e9;
+        --ope:#2d6fb7;--ang:#2f8a7a;--tri:#d0503a;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       font-size:17px;line-height:1.5}
+  main{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+  h1{font-size:1.35rem;margin:.2em 0 .1em}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+  .settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.95rem;margin-bottom:12px}
+  select{font-size:1rem;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .badge{color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600}
+  .b-ope{background:var(--ope)} .b-ang{background:var(--ang)} .b-tri{background:var(--tri)}
+  .prog{height:6px;background:#ece8df;border-radius:6px;overflow:hidden;margin-bottom:10px}
+  .prog>div{height:100%;background:#7a6cf0;width:0;transition:width .3s}
+  .lifewrap{height:12px;background:#ece8df;border-radius:6px;overflow:hidden;margin-bottom:12px;display:none}
+  #life{height:100%;width:100%;background:var(--ok)}
+  #qtext{font-size:1.1rem;font-weight:600;margin:4px 0 10px}
+  .fig{text-align:center;margin:6px 0 12px}
+  .fig svg{max-width:100%;height:auto}
+  #choices{display:grid;gap:10px}
+  .ch{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fbfaf7;
+      border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+  .ch:hover:not(:disabled){border-color:#9d94f2}
+  .ch:disabled{cursor:default}
+  .ch.ok{border-color:var(--ok);background:var(--okbg)}
+  .ch.ko{border-color:var(--ko);background:var(--kobg)}
+  .ch.dim{opacity:.55}
+  .fb{margin-top:14px;border-radius:12px;padding:12px 14px;display:none}
+  .fb.good{background:var(--okbg);border:1px solid #b9dfc6}
+  .fb.bad{background:var(--kobg);border:1px solid #efc2c2}
+  .fb h3{margin:0 0 6px;font-size:1.05rem}
+  .rule{background:#fff;border-radius:10px;padding:10px 12px;margin-top:6px;border:1px solid var(--line)}
+  .rule ul{margin:.3em 0;padding-left:1.3em;list-style:disc}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;
+       background:#7a6cf0;color:#fff;margin-top:14px}
+  .btn.alt{background:#fff;color:#4b3fd0;border:2px solid #7a6cf0}
+  #next{display:none;width:100%}
+  #end{text-align:center}
+  #end .big{font-size:2.4rem;font-weight:800;margin:.2em 0}
+  details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px}
+  summary{cursor:pointer;font-weight:700;padding:6px 0}
+  .cq{border-top:1px solid var(--line);padding:12px 0}
+  .cq:first-of-type{border-top:0}
+  .cq .q{font-weight:600}
+  .cq .a{color:var(--ok);font-weight:700;margin:4px 0}
+  /* chapeau large au-dessus d'un nom d'angle */
+  .wh{position:relative;display:inline-block;padding-top:.3em;line-height:1}
+  .wh::before{content:"";position:absolute;left:.04em;right:.04em;top:.02em;height:.32em;
+    background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpolyline points='2,9 50,1 98,9' fill='none' stroke='%23222' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat;
+    background-size:100% 100%}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:10}
+  @media print{.settings,#quiz,#end,#fx{display:none!important} details{border:0} details>*{display:block}}
+  .nl{font-style:italic;font-weight:600;color:#1d4f8a}
+  .steps{font-size:1.05rem;margin:2px 0 8px;padding:6px 10px;background:#f2f0fb;border-radius:8px;display:table}
+  .steps del{color:#c63d3d;text-decoration-thickness:2px}
+  .arr{color:#7a6cf0;font-weight:700}
+  .ch .nl{font-size:1.1rem}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <p style="margin:0 0 6px"><a href="neerlandais.html" style="text-decoration:none;font-size:22px" aria-label="Retour">🏠 ←</a></p>
+  <h1>Het werkwoord : le radical (stam) — 15 questions</h1>
+  <p class="sub">Les 4 règles du radical et leurs pièges. Clique sur une réponse : la correction s'affiche tout de suite, avec la règle.</p>
+
+  <div class="settings">
+    <label for="sab">⏳ Sablier :</label>
+    <select id="sab">
+      <option value="0" selected>sans limite de temps</option>
+      <option value="60">60 s par question</option>
+      <option value="40">40 s par question</option>
+      <option value="25">25 s par question</option>
+    </select>
+  </div>
+
+  <div class="card" id="quiz">
+    <div class="top"><span id="num"></span><span id="badge" class="badge"></span><span id="sc"></span></div>
+    <div class="prog"><div id="pbar"></div></div>
+    <div class="lifewrap" id="lifewrap"><div id="life"></div></div>
+    <div id="qtext"></div>
+    <div class="fig" id="fig"></div>
+    <div id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <button class="btn" id="next">Question suivante →</button>
+  </div>
+
+  <div class="card" id="end" hidden>
+    <div>Ton score</div>
+    <div class="big" id="final"></div>
+    <div id="msg"></div>
+    <button class="btn" id="redo">Refaire mes erreurs</button>
+    <button class="btn alt" id="restart">Tout recommencer</button>
+  </div>
+
+  <details id="corr">
+    <summary>📋 Corrigé complet des 15 questions</summary>
+    <div class="rule" style="margin:8px 0 4px"><b>Rappel des règles</b> (on enlève toujours <b>-en</b> d'abord) :<ul><li><b>Règle 1</b> : une voyelle seule + une seule consonne → on double la voyelle (wonen → woon).</li><li><b>Règle 2</b> : deux consonnes identiques → on en supprime une (vertellen → vertel).</li><li><b>Règle 3</b> : v → f et z → s (geven → geef, reizen → reis).</li><li><b>Règle 4</b> :&nbsp;‑elen,&nbsp;‑eren,&nbsp;‑enen où le e s'entend à peine → on ne double pas le e (wandelen → wandel). Mais spelen → speel !</li></ul></div>
+    <div id="corrlist"></div>
+  </details>
+</main>
+
+<script>
+const H = s => '<span class="wh">' + s + '</span>';
+const AM = s => '<span style="white-space:nowrap">|' + H(s) + '|</span>';
+const SV = 'font-family="Helvetica,Arial,sans-serif"';
+
+/* ---------- Aides visuelles ---------- */
+const W = s => '<span class="nl">' + s + '</span>';
+const ST = (...p) => '<div class="steps">' + p.map(W).join(' <span class="arr">→</span> ') + '</div>';
+const CUT = '<del>en</del>';
+const R1 = 'Règle 1 : on double la voyelle';
+const R2 = 'Règle 2 : on supprime une des deux consonnes identiques';
+const R3 = 'Règle 3 : v devient f, z devient s';
+const R4 = 'Règle 4 :&nbsp;‑elen,&nbsp;‑eren,&nbsp;‑enen : on ne double pas le e';
+
+/* ---------- Questions ---------- */
+const Q = [
+ {t:'rad', q:`Quel est le radical de ${W('maken')} ?`,
+  c:[W('maak'),W('mak'),W('maakt'),W('maek')], ok:0,
+  r:`${ST('maken','mak'+CUT,'maak')}
+     On enlève <b>-en</b> : il reste <b>mak</b>. Juste avant&nbsp;‑en, il y avait <b>une seule voyelle</b> (a) et <b>une seule consonne</b> (k) : on double la voyelle → <b>maak</b> (règle 1).<br>
+     ⚠ ${W('maakt')} n'est pas le radical : c'est la forme de <i>hij / zij</i> (radical + t).`},
+ {t:'rad', q:`Quel est le radical de ${W('zwemmen')} ?`,
+  c:[W('zwem'),W('zwemm'),W('zweem'),W('zwemt')], ok:0,
+  r:`${ST('zwemmen','zwemm'+CUT,'zwem')}
+     Avant&nbsp;‑en, il y a <b>deux consonnes identiques</b> (mm) : on en supprime une → <b>zwem</b> (règle 2).<br>
+     ⚠ On ne double pas ensuite la voyelle : ${W('zweem')} est faux. Le e de <i>zwemmen</i> est court, il reste court.`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('lopen')} → ${W('loop')} ?`,
+  c:[R1,R2,R3,R4], ok:0,
+  r:`${ST('lopen','lop'+CUT,'loop')}
+     Avant&nbsp;‑en : <b>une voyelle seule</b> (o) et <b>une seule consonne</b> (p). On double la voyelle : <b>loop</b> (règle 1).`},
+ {t:'rad', q:`Quel est le radical de ${W('leven')} ?`,
+  c:[W('leef'),W('lev'),W('leev'),W('lef')], ok:0,
+  r:`${ST('leven','lev'+CUT,'leev','leef')}
+     Deux règles se combinent :
+     <ul><li>une voyelle seule (e) + une seule consonne → on double la voyelle (règle 1) : leev ;</li>
+     <li>un radical ne se termine jamais par v → v devient <b>f</b> (règle 3) : <b>leef</b>.</li></ul>
+     C'est comme ${W('geven')} → ${W('geef')}.`},
+ {t:'rad', q:`Quel est le radical de ${W('zoeken')} ?`,
+  c:[W('zoek'),W('zoeek'),W('zooek'),W('zoekk')], ok:0,
+  r:`${ST('zoeken','zoek'+CUT,'zoek')}
+     La règle 1 ne s'applique qu'à <b>une voyelle seule</b> (a, e, o, u).<br>
+     <b>oe</b> est déjà un son écrit avec deux lettres : on n'y touche pas. Même chose pour <b>ie, ui, ei, ij, ou, eu…</b> : ${W('kijken')} → ${W('kijk')}, ${W('fietsen')} → ${W('fiets')}.`},
+ {t:'rad', q:`Quel est le radical de ${W('reizen')} ?`,
+  c:[W('reis'),W('reiz'),W('reiis'),W('rees')], ok:0,
+  r:`${ST('reizen','reiz'+CUT,'reis')}
+     Un radical ne se termine jamais par z → z devient <b>s</b> (règle 3).<br>
+     <b>ei</b> s'écrit déjà avec deux lettres : on ne le double pas.`},
+ {t:'reg', q:`Dans lequel de ces verbes faut-il <b>doubler la voyelle</b> pour obtenir le radical ?`,
+  c:[W('wonen'),W('werken'),W('zitten'),W('denken')], ok:0,
+  r:`On double la voyelle seulement si, avant&nbsp;‑en, il y a <b>une voyelle seule + une seule consonne</b> :
+     <ul><li>${W('wonen')} : o + n → <b>woon</b> ✓ ;</li>
+     <li>${W('werken')} : deux consonnes différentes (r, k) → ${W('werk')} ;</li>
+     <li>${W('zitten')} : deux consonnes identiques (tt) → règle 2 → ${W('zit')} ;</li>
+     <li>${W('denken')} : deux consonnes (n, k) → ${W('denk')}.</li></ul>`},
+ {t:'rad', q:`Quel est le radical de ${W('wandelen')} ?`,
+  c:[W('wandel'),W('wandeel'),W('wandl'),W('wandelen')], ok:0,
+  r:`${ST('wandelen','wandel'+CUT,'wandel')}
+     Règle 4 : dans les verbes en <b>-elen,&nbsp;‑eren,&nbsp;‑enen</b> comme ${W('wandelen')}, le e avant l, r ou n s'entend à peine. On enlève simplement&nbsp;‑en et on ne double pas ce e : <b>wandel</b>.`},
+ {t:'rad', q:`Attention, piège ! Quel est le radical de ${W('spelen')} ?`,
+  c:[W('speel'),W('spel'),W('spell'),W('spelen')], ok:0,
+  r:`${ST('spelen','spel'+CUT,'speel')}
+     ${W('spelen')} se termine bien par&nbsp;‑elen, mais ce n'est <b>pas</b> un verbe comme ${W('wandelen')} : le e de <i>spe-</i> se prononce long, comme dans ik <b>speel</b>. On applique donc la règle 1 : <b>speel</b>.<br>
+     La règle 4 vaut pour les verbes où le e devant l, r ou n s'entend à peine : ${W('wandelen')}, ${W('luisteren')}, ${W('tekenen')}.<br>
+     Autres pièges du même genre : ${W('leren')} → ${W('leer')}, ${W('delen')} → ${W('deel')}.`},
+ {t:'rad', q:`Quel est le radical de ${W('verven')} (peindre) ?`,
+  c:[W('verf'),W('veerf'),W('verv'),W('verff')], ok:0,
+  r:`${ST('verven','verv'+CUT,'verf')}
+     v devient <b>f</b> (règle 3).<br>
+     Mais on ne double <b>pas</b> le e : avant&nbsp;‑en, il y a deux consonnes différentes (r et v). La règle 1 ne s'applique pas.`},
+ {t:'reg', q:`Quelle règle utilise-t-on pour ${W('bakken')} → ${W('bak')} ?`,
+  c:[R2,R1,R3,R4], ok:0,
+  r:`${ST('bakken','bakk'+CUT,'bak')}
+     Avant&nbsp;‑en : deux consonnes <b>identiques</b> (kk) → on en supprime une : <b>bak</b> (règle 2).`},
+ {t:'rad', q:`Quel est le radical de ${W('schrijven')} ?`,
+  c:[W('schrijf'),W('schrijv'),W('schriijf'),W('schrijff')], ok:0,
+  r:`${ST('schrijven','schrijv'+CUT,'schrijf')}
+     v devient <b>f</b> (règle 3). <b>ij</b> s'écrit déjà avec deux lettres : on ne le double jamais.`},
+ {t:'rad', q:`Quel est le radical de ${W('luisteren')} ?`,
+  c:[W('luister'),W('luisteer'),W('luistr'),W('luiister')], ok:0,
+  r:`${ST('luisteren','luister'+CUT,'luister')}
+     Règle 4 : verbe en <b>-eren</b> où le e s'entend à peine → on ne double pas le e.<br>
+     <b>ui</b> s'écrit déjà avec deux lettres : on ne le double pas non plus.`},
+ {t:'zin', q:`Complète : Ik ___ in Nismes. (${W('wonen')})`,
+  c:[W('woon'),W('woont'),W('won'),W('wonen')], ok:0,
+  r:`Au présent, avec <b>ik</b>, on écrit le <b>radical seul</b> : ik <b>woon</b>.<br>
+     Avec <i>hij / zij</i>, on ajoute un t : hij <b>woont</b>.<br>
+     ${W('won')} est faux : il manque le doublement de la voyelle (règle 1).`},
+ {t:'zin', q:`Un de ces radicaux est <b>mal écrit</b>. Lequel ?`,
+  c:[W('vertell'),W('woon'),W('reis'),W('geef')], ok:0,
+  r:`${ST('vertellen','vertell'+CUT,'vertel')}
+     Avec deux consonnes identiques (ll), on en supprime une (règle 2) : le radical est <b>vertel</b>.<br>
+     Les trois autres sont justes : woon (règle 1), reis (règle 3), geef (règles 1 et 3).`}
+];
+const THEMES = {rad:['Trouve le radical','b-ope'], reg:['Quelle règle ?','b-ang'], zin:['Dans une phrase','b-tri']};
+
+/* ---------- Quiz ---------- */
+const $ = id => document.getElementById(id);
+let order = [], pos = 0, score = 0, missed = [], answered = false, tId = null, tStart = 0;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function start(list) {
+  order = list.slice(); pos = 0; score = 0; missed = [];
+  $('end').hidden = true; $('quiz').hidden = false; show();
+}
+function show() {
+  answered = false;
+  const q = Q[order[pos]];
+  $('num').textContent = 'Question ' + (pos + 1) + ' / ' + order.length;
+  $('badge').textContent = THEMES[q.t][0]; $('badge').className = 'badge ' + THEMES[q.t][1];
+  $('sc').textContent = 'Score : ' + score;
+  $('pbar').style.width = (pos / order.length * 100) + '%';
+  $('qtext').innerHTML = q.q;
+  $('fig').innerHTML = q.f || '';
+  const box = $('choices'); box.innerHTML = '';
+  shuffle(q.c.map((_, k) => k)).forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'ch'; b.innerHTML = q.c[k]; b.dataset.k = k;
+    b.addEventListener('click', () => pick(k));
+    box.appendChild(b);
+  });
+  $('fb').style.display = 'none'; $('next').style.display = 'none';
+  startTimer();
+  window.scrollTo({top: $('quiz').offsetTop - 10, behavior: 'smooth'});
+}
+function reveal(k, timeUp) {
+  answered = true; stopTimer();
+  const q = Q[order[pos]], good = (k === q.ok);
+  document.querySelectorAll('.ch').forEach(b => {
+    const bk = +b.dataset.k; b.disabled = true;
+    if (bk === q.ok) b.classList.add('ok');
+    else if (bk === k) b.classList.add('ko');
+    else b.classList.add('dim');
+  });
+  if (good) score++; else missed.push(order[pos]);
+  $('sc').textContent = 'Score : ' + score;
+  const fb = $('fb');
+  fb.className = 'fb ' + (good ? 'good' : 'bad');
+  const title = good ? '✅ Bien vu !' : (timeUp ? '⏳ Temps écoulé…' : '❌ Pas tout à fait.');
+  fb.innerHTML = '<h3>' + title + '</h3>' + (good ? '' : '<div>Bonne réponse : <b>' + q.c[q.ok] + '</b></div>') +
+                 '<div class="rule">📌 ' + q.r + '</div>';
+  fb.style.display = 'block';
+  $('next').textContent = pos + 1 < order.length ? 'Question suivante →' : 'Voir mon score';
+  $('next').style.display = 'block';
+  if (good) fireworks(1);
+}
+function pick(k) { if (!answered) reveal(k, false); }
+function next() { pos++; if (pos < order.length) show(); else finish(); }
+function finish() {
+  stopTimer();
+  $('quiz').hidden = true; $('end').hidden = false;
+  $('final').textContent = score + ' / ' + order.length;
+  const r = score / order.length;
+  $('msg').textContent = r === 1 ? 'Parfait ! Tu maîtrises le vocabulaire. 🎉'
+    : r >= .7 ? 'Très bien ! Refais tes erreurs pour viser le sans-faute.'
+    : 'Relis les règles dans le corrigé, puis refais tes erreurs.';
+  $('redo').style.display = missed.length ? 'inline-block' : 'none';
+  fireworks(r === 1 ? 8 : r >= .7 ? 4 : 1);
+}
+
+/* ---------- Sablier ---------- */
+function startTimer() {
+  stopTimer();
+  const sec = +$('sab').value, wrap = $('lifewrap'), bar = $('life');
+  if (!sec) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block'; bar.style.width = '100%'; tStart = Date.now();
+  tId = setInterval(() => {
+    const f = 1 - (Date.now() - tStart) / (sec * 1000);
+    bar.style.width = Math.max(f, 0) * 100 + '%';
+    bar.style.background = f > .5 ? '#2f8f55' : f > .2 ? '#e3a21a' : '#c63d3d';
+    if (f <= 0 && !answered) reveal(-1, true);
+  }, 100);
+}
+function stopTimer() { if (tId) { clearInterval(tId); tId = null; } }
+
+/* ---------- Feu d'artifice ---------- */
+function fireworks(n) {
+  const c = $('fx'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  let parts = []; const t0 = performance.now();
+  for (let b = 0; b < n; b++) setTimeout(() => {
+    const cx = c.width * (.15 + Math.random() * .7), cy = c.height * (.15 + Math.random() * .35),
+          col = 'hsl(' + Math.floor(Math.random() * 360) + ',90%,58%)';
+    for (let k = 0; k < 70; k++) { const a = Math.random() * 6.283, v = 1.5 + Math.random() * 4;
+      parts.push({x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 55 + Math.random() * 35, col}); }
+  }, b * 380);
+  (function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .06; p.vx *= .985; p.l--;
+      x.globalAlpha = Math.max(p.l / 90, 0); x.fillStyle = p.col; x.fillRect(p.x, p.y, 3, 3); });
+    parts = parts.filter(p => p.l > 0);
+    if (parts.length || performance.now() - t0 < n * 380 + 50) requestAnimationFrame(loop);
+    else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+/* ---------- Corrigé complet ---------- */
+$('corrlist').innerHTML = Q.map((q, i) =>
+  '<div class="cq"><div class="q">' + (i + 1) + '. <span class="badge ' + THEMES[q.t][1] + '">' + THEMES[q.t][0] + '</span> ' + q.q + '</div>' +
+  (q.f ? '<div class="fig">' + q.f + '</div>' : '') +
+  '<div class="a">→ ' + q.c[q.ok] + '</div><div class="rule">' + q.r + '</div></div>').join('');
+
+$('next').addEventListener('click', next);
+$('redo').addEventListener('click', () => start(shuffle(missed)));
+$('restart').addEventListener('click', () => start(Q.map((_, i) => i)));
+start(Q.map((_, i) => i));
+</script>
+</body>
+</html>
